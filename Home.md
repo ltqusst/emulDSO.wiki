@@ -1,6 +1,6 @@
 Welcome to the emulDSO wiki!
 
-a simple UI tools for recording and displaying discrete signals inside control-type algorithm. it's like a software emulated DSO for virtual signal inside your algorithm.
+a simple UI tools for recording and displaying discrete signals inside control-type algorithm. it's like a software emulated DSO for virtual signal inside your algorithm.Similar to plot() function in MATLAB, with emulDSO, it's more easier to develop/debug control-type algorithm under VC environment.
 
 # usage:
  just copy emulDSO.cpp/emulDSO.h into your MS VC project, and following the procedure listed below:
@@ -10,7 +10,8 @@ a simple UI tools for recording and displaying discrete signals inside control-t
     `#define USE_EMUL_DSO`  
     `#include "emulDSO.h"`  
 
-2. do initialize by calling:  
+2. do initialization by calling:  
+    '//name of the figure(not used), width(actually will fill parent window)/height of each plot, so only height is valid now'
     `emulDSO_create("test", 600, 200);`
 
 3. record your signal by:  
@@ -24,3 +25,9 @@ a simple UI tools for recording and displaying discrete signals inside control-t
 
 5. After your algorithm is over, call this function to give control to emulDSO for user to interact with UI and decide when to terminate.   
    `emulDSO_close(1);`
+
+# New features
+  Like MATLAB's freqz function which is able to plot frequency responses of an FIR/IIR filter or signal, emulDSO also contain functions do the same, check this out:  
+    	`float fb[]={0.008, -0.033, 0.05, -0.033, 0.008};`  
+	`float fa[]={1, 2.37, 2.7, 1.6, 0.41};`  
+	`emulDSO_freqz("filter1", fb, sizeof(fb)/sizeof(fb[0]), fa, sizeof(fa)/sizeof(fa[0]), 9, 0);`  
